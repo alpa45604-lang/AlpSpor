@@ -42,7 +42,7 @@ export async function onRequest(context) {
 
     const durumMap = {
       NS: "oynanacak", TBD: "oynanacak", "1H": "1. yarı", HT: "devre arası",
-      2H: "2. yarı", ET: "uzatma", BT: "uzatma arası", P: "penaltılar",
+      "2H": "2. yarı", ET: "uzatma", BT: "uzatma arası", P: "penaltılar",
       SUSP: "durduruldu", INT: "durduruldu", FT: "tamamlandı",
       AET: "tamamlandı", PEN: "tamamlandı", PST: "ertelendi",
       CANC: "iptal edildi", ABD: "yarıda kaldı", AWD: "tamamlandı", WO: "tamamlandı"
