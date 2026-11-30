@@ -11,7 +11,9 @@ export async function onRequest(context) {
   const now = new Date();
   const from = new Date(now.getTime() - 14 * 86400000).toISOString().slice(0, 10);
   const to = new Date(now.getTime() + 10 * 86400000).toISOString().slice(0, 10);
-  const season = now.getUTCFullYear();
+  const season = now.getUTCMonth() >= 6
+    ? now.getUTCFullYear()
+    : now.getUTCFullYear() - 1;
 
   const cache = caches.default;
   const cacheUrl = new URL(context.request.url);
@@ -42,7 +44,7 @@ export async function onRequest(context) {
 
     const durumMap = {
       NS: "oynanacak", TBD: "oynanacak", "1H": "1. yarı", HT: "devre arası",
-      2H: "2. yarı", ET: "uzatma", BT: "uzatma arası", P: "penaltılar",
+      "2H": "2. yarı", ET: "uzatma", BT: "uzatma arası", P: "penaltılar",
       SUSP: "durduruldu", INT: "durduruldu", FT: "tamamlandı",
       AET: "tamamlandı", PEN: "tamamlandı", PST: "ertelendi",
       CANC: "iptal edildi", ABD: "yarıda kaldı", AWD: "tamamlandı", WO: "tamamlandı"
